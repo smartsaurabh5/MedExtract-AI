@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: medextract-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEMO_ONLY
+        value: "true"
