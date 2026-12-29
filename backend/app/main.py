@@ -27,7 +27,7 @@ def demo_only():
 
 @app.get("/api/health")
 def health():
-    return {"status":"ok","gemini_configured":bool(os.getenv("GEMINI_API_KEY")) and not demo_only(),
+    return {"status":"ok","gemini_configured":bool(os.getenv("GEMINI_API_KEY")),
             "ocr_available":bool(os.getenv("TESSERACT_CMD") or shutil.which("tesseract")),
             "demo_only":demo_only(),"storage":"disabled" if demo_only() else ("postgresql" if os.getenv("DATABASE_URL") else "sqlite")}
 
@@ -58,7 +58,7 @@ def process(data: bytes, filename: str, use_ai: bool):
 @app.post("/api/extract/sample/{sample_id}")
 def extract_sample(sample_id: str, use_ai: bool = False):
     path=sample_path(sample_id)
-    return process(path.read_bytes(),path.name,use_ai and not demo_only())
+    return process(path.read_bytes(),path.name,use_ai)
 
 @app.post("/api/extract")
 async def extract_upload(file: UploadFile = File(...), synthetic_only: bool = Form(False), use_ai: bool = Form(False)):
