@@ -1,6 +1,7 @@
 # MedExtract AI — Medical Document Intelligence
 
-🚀 [Live Demo](https://medextract-ai-k1fi.onrender.com)
+🚀 **[Live Demo](https://medextract-ai-k1fi.onrender.com)**
+
 **Synthetic medical-document extraction workbench** — extract explicit information from a prescription image or lab report, check it against the source, correct candidate fields, and export a structured record.
 
 This project is a portfolio prototype, not a medical device, diagnosis system, clinical decision support system, or production electronic health record. **Never upload real patient data.** The bundled records contain fictional names, fictional medicine/analyte labels, and illustrative values only.
